@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+long-term-res/04-06/
+long-term-res/04-06.tar.gz
+notebooks/**/parsed_traceroutes.pkl
+fyp-report/

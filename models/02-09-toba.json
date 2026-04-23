@@ -1,0 +1,40 @@
+{
+  "name": "toba-02-09",
+  "source_ip": "213.173.161.11",
+  "dest_ip": "185.233.32.213",
+  "forward": {
+    "jitter_distribution": "lognormal",
+    "jitter_params": [
+      0.47468576022695486,
+      -0.0478080181920125,
+      0.41863424853943393
+    ],
+    "paths": [
+      {
+        "label": "A",
+        "probability": 0.5051903114186851,
+        "base_delay_ms": 19.054
+      },
+      {
+        "label": "B",
+        "probability": 0.49480968858131485,
+        "base_delay_ms": 19.038
+      }
+    ]
+  },
+  "reverse": {
+    "jitter_distribution": "lognormal",
+    "jitter_params": [
+      0.43968595441918923,
+      -0.020576478565451223,
+      0.5661044009375349
+    ],
+    "paths": [
+      {
+        "label": "A",
+        "probability": 1.0,
+        "base_delay_ms": 19.006
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "anchor-02-16",
+  "source_ip": "145.220.0.55",
+  "dest_ip": "185.70.144.118",
+  "forward": {
+    "jitter_distribution": "lognormal",
+    "jitter_params": [
+      0.4162939405909907,
+      -0.05196731915782883,
+      0.3222548340523619
+    ],
+    "paths": [
+      {
+        "label": "A",
+        "probability": 1.0,
+        "base_delay_ms": 16.09
+      }
+    ]
+  },
+  "reverse": {
+    "jitter_distribution": "lognormal",
+    "jitter_params": [
+      0.7391634096146541,
+      -0.01394194114774375,
+      0.8566948871031113
+    ],
+    "paths": [
+      {
+        "label": "A",
+        "probability": 1.0,
+        "base_delay_ms": 16.091
+      }
+    ]
+  }
+}
