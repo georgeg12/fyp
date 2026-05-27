@@ -34,6 +34,7 @@ models/                   A few exported LinkSimulator JSON models from active c
 | `06-regime-detection/` | §4.4 PELT regime detection and boundary refinement |
 | `07-intermediate-scale/` | §6.3 opener (15-pair intermediate validation) |
 | `08-final-validation/` | §6.3, §6.4 large-scale validation across 518 pairs |
+| `09-supplementary/` | Head-to-head LN+GPD vs Lognormal vs Weibull comparison across all 965 final-validation datasets. See [`09-supplementary/README.md`](notebooks/primary/09-supplementary/README.md). |
 
 `secondary/` holds:
 

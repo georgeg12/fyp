@@ -218,6 +218,49 @@ class SimpleLognormal:
                 f"loc={self.loc:.4f}, scale={self.scale:.4f})")
 
 
+class SimpleWeibull:
+    """Thin wrapper around scipy weibull_min (loc fixed at 0) for consistent interface.
+
+    Parameters: (c, scale). 2-parameter Weibull with support on [0, inf), used
+    as the lognormal-alternative baseline in head-to-head comparisons.
+    """
+
+    def __init__(self, c, scale):
+        self.c = c
+        self.scale = scale
+
+    @property
+    def params(self):
+        return (self.c, self.scale)
+
+    @property
+    def n_params(self):
+        return 2
+
+    def pdf(self, x):
+        return st.weibull_min.pdf(x, self.c, loc=0, scale=self.scale)
+
+    def logpdf(self, x):
+        return st.weibull_min.logpdf(x, self.c, loc=0, scale=self.scale)
+
+    def cdf(self, x):
+        return st.weibull_min.cdf(x, self.c, loc=0, scale=self.scale)
+
+    def rvs(self, size=1, random_state=None):
+        return st.weibull_min.rvs(self.c, loc=0, scale=self.scale,
+                                  size=size, random_state=random_state)
+
+    def aic(self, data):
+        ll = np.sum(self.logpdf(data))
+        return 2 * self.n_params - 2 * ll
+
+    def ks_test(self, data):
+        return st.kstest(data, self.cdf)
+
+    def __repr__(self):
+        return f"SimpleWeibull(c={self.c:.4f}, scale={self.scale:.4f})"
+
+
 # --- Fitting functions ---
 
 def fit_simple_lognormal(data):
@@ -229,6 +272,17 @@ def fit_simple_lognormal(data):
     data = data[data > 0]
     sigma, loc, scale = st.lognorm.fit(data)
     return SimpleLognormal(sigma, loc, scale)
+
+
+def fit_simple_weibull(data):
+    """Fit a 2-parameter Weibull (loc fixed at 0) via MLE.
+
+    Returns a SimpleWeibull with consistent interface (params, aic, ks_test).
+    """
+    data = np.asarray(data, dtype=float)
+    data = data[data > 0]
+    c, _, scale = st.weibull_min.fit(data, floc=0)
+    return SimpleWeibull(c, scale)
 
 
 def fit_lognorm_gamma(data, verbose=False):
